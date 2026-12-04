@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Textbox Value</title>
+</head>
+<body>
+
+    <input type="text" id="myInput" placeholder="Enter your name">
+
+    <button id="myButton">Display</button>
+
+    <h2 id="myHeading"></h2>
+
+    <script>
+        const input = document.getElementById("myInput"); // Textbox-ah select pannuthu
+
+        const button = document.getElementById("myButton"); // Button-ah select pannuthu
+
+        const heading = document.getElementById("myHeading"); // H2 heading-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            heading.textContent = input.value; // Textbox-la irukkura value-ah H2-kulla display pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

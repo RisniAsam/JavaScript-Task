@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let serverStatus = "Online"; // Starting-la server Online-ah irukku
+
+        while (serverStatus === "Online") { // Server Online-ah irukkura varaikkum loop run aagum
+            console.log("Server Status: " + serverStatus +"🟢"); // Current server status display panrom
+
+            let choice = prompt("Enter server status (Online / Offline):"); // Server status input vaangrom
+
+            serverStatus = choice; // User enter panna status-ah serverStatus-la update panrom
+        }
+
+        console.log("Server is Offline!🔴"); // Server Offline aana monitoring stop aagum
+
+    </script>
+</body>
+
+</html>

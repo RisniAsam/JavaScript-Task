@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count List Items</title>
+</head>
+<body>
+
+    <h2>My Shopping List</h2>
+
+    <ul id="myList">
+        <li>Apple</li>
+        <li>Mango</li>
+        <li>Orange</li>
+        <li>Banana</li>
+    </ul>
+
+    <button id="countButton">Count Items</button>
+
+    <p id="result">Total List Items: 0</p>
+
+    <script>
+        const list = document.getElementById("myList"); // UL list-ah select pannuthu
+
+        const button = document.getElementById("countButton"); // Count button-ah select pannuthu
+
+        const result = document.getElementById("result"); // Result paragraph-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            const totalItems = list.children.length; // UL-kulla irukkura child elements-ah count pannuthu
+
+            result.textContent = "Total List Items: " + totalItems; // Total count-ah display pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Form-la user enter panna details
+        let formData = { 
+            name: "Risni",
+            email: "",
+            password: ""
+        };
+
+        let missingFields = []; // Missing fields store panna empty array
+
+        for (let field in formData) { // Object-la irukkura ovvoru property-ah access panrom
+            if (formData[field].trim() === "") { // Current field empty-ah irukka-nu check panrom
+                missingFields.push(field); // Empty field name-ah missingFields array-la add panrom
+            }
+        }
+
+        if (missingFields.length > 0) { // Missing fields irukka-nu check panrom
+            console.log("Please fill the following fields:");
+
+            for (let field of missingFields) { // Missing fields-ah one by one access panrom
+                console.log(field); // Missing field name display panrom
+            }
+        } else {
+            console.log("Form Submitted Successfully!"); // Ella fields-um filled-na success message
+        }
+
+    </script>
+</body>
+
+</html>

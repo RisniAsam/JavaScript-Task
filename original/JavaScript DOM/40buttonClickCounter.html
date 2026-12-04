@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Click Counter</title>
+</head>
+<body>
+
+    <h2>JavaScript DOM - Button Click Counter</h2>
+
+    <h3 id="count">Count: 0</h3>
+
+    <button id="countButton">Click Me</button>
+
+    <script>
+        let count = 0; // Starting click count-ah 0-la set pannuthu
+
+        const countDisplay = document.getElementById("count"); // Count display aagura heading-ah select pannuthu
+
+        const button = document.getElementById("countButton"); // Button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click pannumbothu function execute aagum
+
+            count++; // Click count-ah 1 increase pannuthu
+
+            countDisplay.textContent = "Count: " + count; // Updated count-ah webpage-la display pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

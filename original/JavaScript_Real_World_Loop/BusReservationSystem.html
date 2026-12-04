@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let totalSeats = 40; // Bus-la total 40 seats irukku
+        let availableSeats = 40; // Starting-la 40 seats-um available-ah irukku
+
+        while (availableSeats > 0) { // Available seats irukkura varaikkum booking continue aagum
+
+            let choice = prompt("Do you want to book a seat? (Yes / No)"); // Passenger-kitta booking kekkurom
+
+            if (choice.toLowerCase() === "no") { // Passenger booking vendaam-nu sonna
+                console.log("Booking Cancelled"); // Booking cancel aagum
+                break; // Loop stop aagum
+            }
+
+            if (choice.toLowerCase() === "yes") { // Passenger Yes sonna
+                availableSeats--; // Available seats count 1 decrease aagum
+                console.log("Booking Successful!"); // Booking success message display aagum
+                console.log("Available Seats: " + availableSeats); // Remaining seats display aagum
+            } else if (choice.toLowerCase() !== "no") {
+                console.log("Invalid Choice!"); // Yes or No illana invalid message display aagum
+            }
+        }
+
+        if (availableSeats === 0) { // Available seats zero-ah irukka check panrom
+            console.log("Bus is Full! No More Bookings."); // Bus full message display aagum
+        }
+
+        console.log("Total Seats: " + totalSeats); // Total seats display panrom
+        console.log("Booked Seats: " + (totalSeats - availableSeats)); // Total booked seats display panrom
+        console.log("Available Seats: " + availableSeats); // Remaining available seats display panrom
+
+    </script>
+</body>
+
+</html>

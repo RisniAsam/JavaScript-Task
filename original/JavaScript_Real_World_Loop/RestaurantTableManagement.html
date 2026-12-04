@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let tables = [true, false, true, false, true, false, false, true, false, false]; // 10 tables-oda status store panrom
+
+        let freeTables = 0; // Available tables count store panna
+
+        for (let i = 0; i < tables.length; i++) { // Ella tables-ah one by one check panrom
+
+            if (tables[i] === true) { // Current table occupied-ah irukka check panrom
+                console.log("Table " + (i + 1) + " - Occupied🔴"); // Occupied table display panrom
+            } else {
+                console.log("Table " + (i + 1) + " - Available🟢"); // Available table display panrom
+                freeTables++; // Free table count-ah 1 increase panrom
+            }
+        }
+
+        console.log("Total Available Tables: " + freeTables); // Total free tables count display panrom
+
+    </script>
+</body>
+
+</html>

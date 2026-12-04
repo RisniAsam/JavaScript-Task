@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Text</title>
+</head>
+<body>
+
+    <h2>JavaScript DOM</h2>
+
+    <p id="message">Hello World!</p>
+
+    <button id="changeButton">Change Text</button>
+
+    <script>
+
+        const paragraph = document.getElementById("message"); // ID use panni paragraph-ah select pannuthu
+
+        const button = document.getElementById("changeButton"); // ID use panni button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            paragraph.textContent = "Welcome to JavaScript DOM!"; // Paragraph-oda text-ah change pannuthu
+
+        });
+
+    </script>
+
+</body>
+</html>

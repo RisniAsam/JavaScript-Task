@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let products = [
+            { name: "Laptop", quantity: 25 },
+            { name: "Mouse", quantity: 5 },
+            { name: "Keyboard", quantity: 15 },
+            { name: "Monitor", quantity: 3 },
+            { name: "Headset", quantity: 12 }
+        ];
+
+        let totalQuantity = 0; // Ella products-oda total quantity store panna
+
+        for (let i = 0; i < products.length; i++) { // Products array-la irukkura ovvoru product-ah access panrom
+
+            let product = products[i]; // Current product details-ah access panrom
+
+            totalQuantity += product.quantity; // Current product quantity-ah total-kooda add panrom
+
+            if (product.quantity < 10) { // Product quantity 10-kku kammiya irukka-nu check panrom
+
+                console.log(product.name + " - Low Stock"); // Stock kammiya irundha Low Stock display panrom
+
+            } else {
+
+                console.log(product.name + " - Available"); // Stock 10 allathu adhukku mela irundha Available display panrom
+
+            }
+
+        }
+
+        console.log("Total Stock Quantity: " + totalQuantity); // Ella products-oda total quantity display panrom
+
+    </script>
+</body>
+
+</html>

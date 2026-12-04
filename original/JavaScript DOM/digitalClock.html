@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+</head>
+<body>
+
+    <h2>Digital Clock</h2>
+
+    <h1 id="clock"></h1>
+
+    <script>
+
+        function showTime() { // Current time-ah display panna function
+
+            const currentTime = new Date(); // Ippo irukkura date and time-ah get pannuthu
+
+            let hours = currentTime.getHours(); // Current hours-ah get pannuthu
+
+            let minutes = currentTime.getMinutes(); // Current minutes-ah get pannuthu
+
+            let seconds = currentTime.getSeconds(); // Current seconds-ah get pannuthu
+
+            let period = "AM"; // Starting-la AM nu set pannuthu
+
+            if (hours >= 12) { // Hours 12 or athukku mela irukka nu check pannuthu
+
+                period = "PM"; // 12 or athukku mela iruntha PM
+
+            }
+
+            if (hours > 12) { // Hours 12-ah vida perusa irukka nu check pannuthu
+
+                hours = hours - 12; // 24-hour format-ah 12-hour format-ah maathuthu
+
+            }
+
+            if (hours === 0) { // Midnight 0 hours-ah iruntha
+
+                hours = 12; // 12 AM-ah maathuthu
+
+            }
+
+            hours = String(hours).padStart(2, "0"); // Single digit hours-ku munnaadi 0 add pannuthu
+
+            minutes = String(minutes).padStart(2, "0"); // Single digit minutes-ku munnaadi 0 add pannuthu
+
+            seconds = String(seconds).padStart(2, "0"); // Single digit seconds-ku munnaadi 0 add pannuthu
+
+            document.getElementById("clock").textContent = hours + ":" + minutes + ":" + seconds + " " + period; // Time-ah webpage-la display pannuthu
+
+        }
+
+        showTime(); // Page open aagumbothe current time-ah display pannuthu
+
+        setInterval(showTime, 1000); // Ovvoru 1000 milliseconds-kum function-ah repeat pannuthu
+
+    </script>
+
+</body>
+</html>

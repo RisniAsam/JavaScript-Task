@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        // i = 1-la start aagum
+        // i <= 100 condition check pannum
+        // Condition true-va irukkura varaikkum loop run aagum
+
+        for (let i = 1; i <= 100; i++) {
+
+            let number = String(i); // i value-ah String-ah convert panrom
+
+            let employeeNumber = number.padStart(3, "0"); // 3 digits varaikkum, starting-la 0 add panrom. Example: 1 becomes 001, 5 becomes 005
+
+            let employeeID = "EMP" + employeeNumber; // EMP prefix-oda employee ID generate panrom
+
+            console.log(employeeID); // Generated employee ID display panrom
+
+        }
+
+    </script>
+</body>
+
+</html>

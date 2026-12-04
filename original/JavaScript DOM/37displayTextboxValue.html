@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Textbox Value</title>
+</head>
+<body>
+
+    <h2>JavaScript DOM - Display Textbox Value</h2>
+
+    <input type="text" id="nameInput" placeholder="Enter your name">
+
+    <button id="displayButton">Display</button>
+
+    <p id="result"></p>
+
+    <script>
+        const nameInput = document.getElementById("nameInput"); // Textbox-ah select pannuthu
+
+        const button = document.getElementById("displayButton"); // Button-ah select pannuthu
+
+        const result = document.getElementById("result"); // Result display aagura paragraph-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click pannumbothu function execute aagum
+
+            result.textContent = "Your Name: " + nameInput.value; // Textbox value-ah paragraph-la display pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

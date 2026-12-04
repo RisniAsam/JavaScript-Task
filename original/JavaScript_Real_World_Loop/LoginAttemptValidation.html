@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let correctPassword = "js123";
+        let attempts = 0; // User ethana thadavai password enter pannirukkaru nu count pannum
+        let maxAttempts = 3; // Maximum 3 attempts mattum allow pannuvom
+        let loginSuccess = false; // Login success aachaa illaiyaa nu track pannum
+
+
+        // Attempts 3-kku keela irukkura varaikkum loop run aagum
+        while (attempts < maxAttempts) {
+            let password = prompt("Enter your password:"); //prompt() Browser-la password enter panna popup varum
+            attempts++;
+
+            if (password === correctPassword) {
+                console.log("Login successful!");
+                loginSuccess = true; // Login success aayiduchu nu true set pannrom
+                break;
+            } else {
+                console.log("Incorrect password!");
+            }
+        }
+
+        // 3 attempts mudinjathum login success aagala-na
+        if (!loginSuccess) {
+            console.log("Account locked!");
+        }
+
+        console.log("Attempts used:", attempts);
+    </script>
+</body>
+
+</html>

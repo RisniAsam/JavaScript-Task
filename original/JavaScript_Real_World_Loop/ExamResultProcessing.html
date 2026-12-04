@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let marks = [85, 35, 75, 25, 90]; // Students-oda marks store panrom
+
+        let passCount = 0; // Pass students count store panna
+        let failCount = 0; // Fail students count store panna
+
+        let highestMarks = marks[0]; // First student's mark-ah highest-nu starting-la assume panrom
+        let lowestMarks = marks[0]; // First student's mark-ah lowest-nu starting-la assume panrom
+
+        for (let i = 0; i < marks.length; i++) { // Ella students marks-ah one by one check panrom
+            let studentMarks = marks[i]; // Current student-oda marks access panrom
+
+            if (studentMarks >= 40) { // Marks 40 allathu athukku mela irukka check panrom
+                passCount++; // Pass count 1 increase panrom
+            } else {
+                failCount++; // Fail count 1 increase panrom
+            }
+
+            if (studentMarks > highestMarks) { // Current mark highest mark-ah vida perusa irukka check panrom
+                highestMarks = studentMarks; // Highest mark-ah update panrom
+            }
+
+            if (studentMarks < lowestMarks) { // Current mark lowest mark-ah vida kammiya irukka check panrom
+                lowestMarks = studentMarks; // Lowest mark-ah update panrom
+            }
+        }
+
+        console.log("Pass Count: " + passCount); // Total pass students display panrom
+        console.log("Fail Count: " + failCount); // Total fail students display panrom
+        console.log("Highest Marks: " + highestMarks); // Highest marks display panrom
+        console.log("Lowest Marks: " + lowestMarks); // Lowest marks display panrom
+
+    </script>
+</body>
+
+</html>

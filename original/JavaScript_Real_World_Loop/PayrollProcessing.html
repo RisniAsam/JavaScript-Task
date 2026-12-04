@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let employees = [
+            { name: "Employee 1", salary: 50000, status: "Active" },
+            { name: "Employee 2", salary: 40000, status: "Inactive" },
+            { name: "Employee 3", salary: 60000, status: "Active" },
+            { name: "Employee 4", salary: 35000, status: "Inactive" },
+            { name: "Employee 5", salary: 45000, status: "Active" }
+        ];
+
+        let totalExpense = 0; // Active employees-oda total salary expense store panna
+
+        for (let i = 0; i < employees.length; i++) { // Employees array-la irukkura ovvoru employee-ah process panrom
+
+            let employee = employees[i]; // Current employee details-ah access panrom
+
+            if (employee.status === "Inactive") { // Employee inactive-ah irukka-nu check panrom
+
+                console.log(employee.name + " - Skipped"); // Inactive employee skip aaguratha display panrom
+
+                continue; // Current employee-ah skip panni next employee-kku move aagum
+
+            }
+
+            totalExpense += employee.salary; // Active employee salary-ah total expense-kooda add panrom
+
+            console.log(employee.name + " - Salary Processed: Rs." + employee.salary); // Processed salary display panrom
+
+        }
+
+        console.log("Total Payroll Expense: Rs." + totalExpense); // Ella active employees-oda total salary display panrom
+
+    </script>
+</body>
+
+</html>

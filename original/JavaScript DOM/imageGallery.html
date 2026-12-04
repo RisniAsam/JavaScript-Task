@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Image Gallery</title>
+</head>
+<body>
+
+    <h2>My Image Gallery</h2>
+
+    <h3>Selected Image</h3>
+
+    <img id="mainImage" src="asset/image/city.jpg" width="400" height="250" alt="Selected Image">
+
+    <h3>Gallery Images</h3>
+
+    <img class="galleryImage" src="asset/image/myphoto.png" width="120" height="80" alt="Image 1">
+
+    <img class="galleryImage" src="asset/image/nature1.jpg" width="120" height="80" alt="Image 2">
+
+    <img class="galleryImage" src="asset/image/profile-user.png" width="120" height="80" alt="Image 3">
+
+    <script>
+
+        const mainImage = document.getElementById("mainImage"); // Main image-ah select pannuthu
+
+        const galleryImages = document.querySelectorAll(".galleryImage"); // Ella gallery images-ah select pannuthu
+
+        galleryImages.forEach(function(image) { // Ovvoru gallery image-ah one by one access pannuthu
+
+            image.addEventListener("click", function() { // Oru image click aagumbothu function execute aagum
+
+                mainImage.src = image.src; // Click panna image-ah main image-ah display pannuthu
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

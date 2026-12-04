@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        // Student object create panrom
+        let student = { 
+            name: "Risni",
+            age: 24,
+            course: "Software Engineering"
+        };
+
+        console.log("Object Keys:");
+
+        for (let key of Object.keys(student)) { // Object-la irukkura keys-ah access panrom
+            console.log(key); // Ovvoru key-ah display panrom
+        }
+
+        console.log("Object Values:");
+
+        for (let value of Object.values(student)) { // Object-la irukkura values-ah access panrom
+            console.log(value); // Ovvoru value-ah display panrom
+        }
+
+        console.log("Key-Value Pairs:");
+
+        for (let [key, value] of Object.entries(student)) { // Key-um value-um pair-ah access panrom
+            console.log(key + " : " + value); // Key and value display panrom
+        }
+
+    </script>
+</body>
+
+</html>

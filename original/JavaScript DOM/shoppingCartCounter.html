@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart Counter</title>
+</head>
+<body>
+
+    <h2>My Shopping Cart</h2>
+
+    <h3>Cart Items: <span id="cartCount">0</span></h3>
+
+    <h3>Products</h3>
+
+    <p>Product 1 - Rs. 1000</p>
+    <button class="addButton">Add to Cart</button>
+
+    <p>Product 2 - Rs. 2000</p>
+    <button class="addButton">Add to Cart</button>
+
+    <p>Product 3 - Rs. 3000</p>
+    <button class="addButton">Add to Cart</button>
+
+    <script>
+
+        let count = 0; // Shopping cart item count-ah 0-la start pannuthu
+
+        const cartCount = document.getElementById("cartCount"); // Cart count display element-ah select pannuthu
+
+        const buttons = document.querySelectorAll(".addButton"); // Ella Add to Cart buttons-ah select pannuthu
+
+        buttons.forEach(function(button) { // Ovvoru button-ah one by one access pannuthu
+
+            button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+                count++; // Cart item count-ah 1 increase pannuthu
+
+                cartCount.textContent = count; // Updated count-ah webpage-la display pannuthu
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

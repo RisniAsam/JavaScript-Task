@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark and Light Mode</title>
+</head>
+<body>
+
+    <h2>Dark Mode and Light Mode</h2>
+
+    <p id="description">Welcome to JavaScript DOM!</p>
+
+    <button id="modeButton">Dark Mode</button>
+
+    <script>
+        const button = document.getElementById("modeButton"); // Button-ah select pannuthu
+
+        const body = document.body; // HTML body-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            if (body.style.backgroundColor === "black") { // Already dark mode-la irukka-nu check pannuthu
+
+                body.style.backgroundColor = "white"; // Background-ah white-ah change pannuthu
+
+                body.style.color = "black"; // Text color-ah black-ah change pannuthu
+
+                button.textContent = "Dark Mode"; // Button text-ah Dark Mode-nu change pannuthu
+
+            } else {
+
+                body.style.backgroundColor = "black"; // Background-ah black-ah change pannuthu
+
+                body.style.color = "white"; // Text color-ah white-ah change pannuthu
+
+                button.textContent = "Light Mode"; // Button text-ah Light Mode-nu change pannuthu
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

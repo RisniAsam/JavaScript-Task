@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mark Checker</title>
+</head>
+<body>
+
+    <h2>Student Mark Checker</h2>
+
+    <input type="number" id="markInput" placeholder="Enter your mark">
+
+    <button id="checkButton">Check Result</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        const input = document.getElementById("markInput"); // Mark input-ah select pannuthu
+
+        const button = document.getElementById("checkButton"); // Button-ah select pannuthu
+
+        const result = document.getElementById("result"); // Result heading-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            const mark = Number(input.value); // Input value-ah number-ah convert pannuthu
+
+            if (input.value === "") { // Input empty-ah irukka-nu check pannuthu
+
+                result.textContent = "Please enter your mark"; // Empty-ah iruntha message display pannuthu
+
+            } else if (mark < 0 || mark > 100) { // Mark 0-kku keezha or 100-kku mela irukka-nu check pannuthu
+
+                result.textContent = "Please enter a valid mark (0-100)"; // Invalid mark-na message display pannuthu
+
+            } else if (mark >= 40) { // Mark 40 or above-ah irukka-nu check pannuthu
+
+                result.textContent = "Pass"; // Pass-nu display pannuthu
+
+            } else {
+
+                result.textContent = "Fail"; // 40-kku below iruntha Fail-nu display pannuthu
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

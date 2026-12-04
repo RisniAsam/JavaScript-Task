@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion</title>
+</head>
+<body>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <button class="accordion">What is HTML?</button>
+    <div class="content">
+        <p>HTML is used to structure web pages.</p>
+    </div>
+
+    <button class="accordion">What is CSS?</button>
+    <div class="content">
+        <p>CSS is used to style web pages.</p>
+    </div>
+
+    <button class="accordion">What is JavaScript?</button>
+    <div class="content">
+        <p>JavaScript is used to add interactivity to web pages.</p>
+    </div>
+
+    <script>
+
+        const buttons = document.querySelectorAll(".accordion"); // Ella accordion buttons-ah select pannuthu
+
+        buttons.forEach(function(button) { // Ovvoru button-ah one by one access pannuthu
+
+            button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+                const content = button.nextElementSibling; // Click panna button-ku adutha element-ah select pannuthu
+
+                if (content.style.display === "block") { // Content already open-ah irukka nu check pannuthu
+
+                    content.style.display = "none"; // Open-ah iruntha close pannuthu
+
+                } else {
+
+                    content.style.display = "block"; // Close-ah iruntha open pannuthu
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

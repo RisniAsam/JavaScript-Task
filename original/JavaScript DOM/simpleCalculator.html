@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+
+    <input type="number" id="firstNumber" placeholder="Enter first number">
+
+    <br><br>
+
+    <input type="number" id="secondNumber" placeholder="Enter second number">
+
+    <br><br>
+
+    <select id="operator">
+        <option value="+">Addition (+)</option>
+        <option value="-">Subtraction (-)</option>
+        <option value="*">Multiplication (*)</option>
+        <option value="/">Division (/)</option>
+    </select>
+
+    <br><br>
+
+    <button id="calculateButton">Calculate</button>
+
+    <h3 id="result">Result:</h3>
+
+    <script>
+        const firstNumber = document.getElementById("firstNumber"); // First input-ah select pannuthu
+
+        const secondNumber = document.getElementById("secondNumber"); // Second input-ah select pannuthu
+
+        const operator = document.getElementById("operator"); // Selected operation-ah select pannuthu
+
+        const button = document.getElementById("calculateButton"); // Calculate button-ah select pannuthu
+
+        const result = document.getElementById("result"); // Result heading-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            const num1 = Number(firstNumber.value); // First input value-ah number-ah convert pannuthu
+
+            const num2 = Number(secondNumber.value); // Second input value-ah number-ah convert pannuthu
+
+            const operation = operator.value; // User select panna operation-ah edukkuthu
+
+            let answer; // Final answer store panna variable create pannuthu
+
+            if (firstNumber.value === "" || secondNumber.value === "") { // Rendu input-la ethavathu empty-ah irukka-nu check pannuthu
+
+                result.textContent = "Please enter both numbers"; // Empty input iruntha message display pannuthu
+
+            } else if (operation === "+") { // Addition select pannirukkaangala-nu check pannuthu
+
+                answer = num1 + num2; // Rendu numbers-ah add pannuthu
+
+                result.textContent = "Result: " + answer; // Addition result display pannuthu
+
+            } else if (operation === "-") { // Subtraction select pannirukkaangala-nu check pannuthu
+
+                answer = num1 - num2; // Rendu numbers-ah subtract pannuthu
+
+                result.textContent = "Result: " + answer; // Subtraction result display pannuthu
+
+            } else if (operation === "*") { // Multiplication select pannirukkaangala-nu check pannuthu
+
+                answer = num1 * num2; // Rendu numbers-ah multiply pannuthu
+
+                result.textContent = "Result: " + answer; // Multiplication result display pannuthu
+
+            } else if (operation === "/") { // Division select pannirukkaangala-nu check pannuthu
+
+                if (num2 === 0) { // Second number zero-ah irukka-nu check pannuthu
+
+                    result.textContent = "Cannot divide by zero"; // Zero-vaala divide panna mudiyathu
+
+                } else {
+
+                    answer = num1 / num2; // First number-ah second number-la divide pannuthu
+
+                    result.textContent = "Result: " + answer; // Division result display pannuthu
+
+                }
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Navigation</title>
+</head>
+<body>
+
+    <h2>Tab Navigation System</h2>
+
+    <button class="tabButton">Home</button>
+    <button class="tabButton">About</button>
+    <button class="tabButton">Contact</button>
+
+    <div class="tabContent">
+        <h3>Home</h3>
+        <p>Welcome to our website!</p>
+    </div>
+
+    <div class="tabContent">
+        <h3>About</h3>
+        <p>We are learning JavaScript DOM.</p>
+    </div>
+
+    <div class="tabContent">
+        <h3>Contact</h3>
+        <p>Contact us through email.</p>
+    </div>
+
+    <script>
+
+        const buttons = document.querySelectorAll(".tabButton"); // Ella tab buttons-ah select pannuthu
+
+        const contents = document.querySelectorAll(".tabContent"); // Ella tab content-ah select pannuthu
+
+        contents.forEach(function(content) { // Ovvoru content-ah one by one access pannuthu
+
+            content.style.display = "none"; // Starting-la ella content-ah hide pannuthu
+
+        });
+
+        contents[0].style.display = "block"; // Starting-la first content mattum show pannuthu
+
+        buttons.forEach(function(button, index) { // Ovvoru button-um index-oda access pannuthu
+
+            button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+                contents.forEach(function(content) { // Ella content-ah again access pannuthu
+
+                    content.style.display = "none"; // Ella content-ah hide pannuthu
+
+                });
+
+                contents[index].style.display = "block"; // Click panna button-oda matching content-ah show pannuthu
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

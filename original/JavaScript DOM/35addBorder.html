@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Border</title>
+</head>
+<body>
+
+    <h2>JavaScript DOM - Add Border</h2>
+
+    <p class="text">This is the first paragraph.</p>
+    <p class="text">This is the second paragraph.</p>
+    <p class="text">This is the third paragraph.</p>
+
+    <button id="borderButton">Add Border</button>
+
+    <script>
+        const paragraphs = document.querySelectorAll(".text"); // text class irukkura ella paragraph-ah select pannuthu
+
+        const button = document.querySelector("#borderButton"); // Button-ah ID moolama select pannuthu
+
+        button.addEventListener("click", function() { // Button click pannumbothu function execute aagum
+
+            paragraphs.forEach(function(paragraph) { // Ovvoru paragraph-ah one by one access pannuthu
+
+                paragraph.style.border = "2px solid red"; // Ovvoru paragraph-kum red border add pannuthu
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic List</title>
+</head>
+<body>
+
+    <h2>My Shopping List</h2>
+
+    <input type="text" id="myInput" placeholder="Enter an item">
+
+    <button id="addButton">Add Item</button>
+
+    <ul id="myList"></ul>
+
+    <script>
+        const input = document.getElementById("myInput"); // Input textbox-ah select pannuthu
+
+        const button = document.getElementById("addButton"); // Add button-ah select pannuthu
+
+        const list = document.getElementById("myList"); // UL list-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            const itemText = input.value; // Textbox-la user enter panna text-ah edukkuthu
+
+            if (itemText.trim() === "") { // Empty-ah illa spaces mattum irukka-nu check pannuthu
+
+                alert("Please enter an item"); // Empty input iruntha alert message display pannuthu
+
+            } else {
+
+                const newItem = document.createElement("li"); // Pudhiya LI element create pannuthu
+
+                newItem.textContent = itemText; // LI element-kulla user enter panna text-ah add pannuthu
+
+                list.appendChild(newItem); // Pudhiya LI-ah UL list-kulla add pannuthu
+
+                input.value = ""; // Textbox-ah empty pannuthu
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

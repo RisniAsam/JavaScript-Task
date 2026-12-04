@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Key Press</title>
+</head>
+<body>
+
+    <h2>JavaScript DOM - Keyboard Key Press</h2>
+
+    <p>Press any key on your keyboard.</p>
+
+    <h3 id="result">Waiting for key press...</h3>
+
+    <script>
+        const result = document.getElementById("result"); // Result display aagura heading-ah select pannuthu
+
+        document.addEventListener("keydown", function(event) { // Keyboard-la key press pannumbothu function execute aagum
+
+            result.textContent = "You pressed: " + event.key; // User press panna key-ah webpage-la display pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

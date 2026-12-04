@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Over Color</title>
+
+    <style>
+        #box {
+            width: 250px;
+            height: 150px;
+            background-color: blue;
+            color: white;
+            text-align: center;
+            line-height: 150px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>JavaScript DOM - Mouse Over</h2>
+
+    <div id="box">Move Mouse Here</div>
+
+    <script>
+        const box = document.getElementById("box"); // Box-ah ID moolama select pannuthu
+
+        box.addEventListener("mouseover", function() { // Mouse box mela pogumbothu function execute aagum
+
+            box.style.backgroundColor = "red"; // Box background color-ah red-ah change pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

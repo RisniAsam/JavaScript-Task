@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even or Odd Checker</title>
+</head>
+<body>
+
+    <h2>Even or Odd Checker</h2>
+
+    <input type="number" id="myInput" placeholder="Enter a number">
+
+    <button id="myButton">Check</button>
+
+    <p id="result"></p>
+
+    <script>
+        const input = document.getElementById("myInput"); // Input textbox-ah select pannuthu
+
+        const button = document.getElementById("myButton"); // Button-ah select pannuthu
+
+        const result = document.getElementById("result"); // Result display panna paragraph-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            const number = Number(input.value); // Textbox value-ah number-ah convert pannuthu
+
+            if (input.value === "") { // Textbox empty-ah irukka-nu check pannuthu
+
+                result.textContent = "Please enter a number"; // Empty-ah iruntha message display pannuthu
+
+            } else if (number % 2 === 0) { // Number 2-la divide pannumbothu remainder 0-ah nu check pannuthu
+
+                result.textContent = "Even Number"; // Condition true-ah iruntha Even display pannuthu
+
+            } else {
+
+                result.textContent = "Odd Number"; // Condition false-ah iruntha Odd display pannuthu
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

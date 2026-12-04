@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 30px;
+        }
+        .quiz-box {
+            background-color: white;
+            width: 400px;
+            max-width: 90%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        .option {
+            display: block;
+            margin: 15px;
+            text-align: left;
+        }
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-box">
+        <h1>JavaScript Quiz</h1>
+
+        <h3 id="question">Question will appear here</h3>
+
+        <div id="options"></div>
+
+        <button id="submitButton">Submit Answer</button>
+
+        <p id="result"></p>
+        <h3 id="score"></h3>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "1. Which language is used to structure a web page?",
+                options: ["HTML", "Python", "Java", "C++"],
+                answer: "HTML"
+            },
+            {
+                question: "2. Which keyword is used to declare a variable?",
+                options: ["print", "let", "echo", "write"],
+                answer: "let"
+            },
+            {
+                question: "3. Which method selects an element by ID?",
+                options: ["querySelectorAll()", "getElementById()", "createElement()", "appendChild()"],
+                answer: "getElementById()"
+            }
+        ];
+
+        let currentQuestion = 0; // Ippo entha question display aaguthu nu track pannum
+        let score = 0; // Correct answers count store pannum
+
+        const questionElement = document.getElementById("question");
+        const optionsElement = document.getElementById("options");
+        const submitButton = document.getElementById("submitButton");
+        const resultElement = document.getElementById("result");
+        const scoreElement = document.getElementById("score");
+
+        function displayQuestion() {
+            const current = questions[currentQuestion]; // Current question object edukkum
+
+            questionElement.textContent = current.question; // Question display pannum
+
+            optionsElement.innerHTML = ""; // Old options clear pannum
+
+            current.options.forEach(function(option) {
+                const label = document.createElement("label"); // Label create pannum
+                label.className = "option";
+
+                const radio = document.createElement("input"); // Radio button create pannum
+                radio.type = "radio";
+                radio.name = "answer";
+                radio.value = option;
+
+                label.appendChild(radio); // Radio button-ai label-kulla add pannum
+                label.appendChild(document.createTextNode(" " + option)); // Option text add pannum
+
+                optionsElement.appendChild(label); // Label-ai options div-kulla add pannum
+            });
+
+            resultElement.textContent = ""; // Previous result clear pannum
+        }
+
+        submitButton.addEventListener("click", function() {
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked'); // Select panna answer edukkum
+
+            if (selectedAnswer === null) {
+                resultElement.textContent = "Please select an answer!";
+                return; // Answer select pannalana function inga stop aagum
+            }
+
+            if (selectedAnswer.value === questions[currentQuestion].answer) {
+                score++; // Correct answer-na score increase aagum
+                resultElement.textContent = "Correct Answer!";
+            } else {
+                resultElement.textContent = "Wrong Answer!";
+            }
+
+            currentQuestion++; // Next question-ku move aagum
+
+            if (currentQuestion < questions.length) {
+                displayQuestion(); // Innum questions iruntha next question display pannum
+            } else {
+                questionElement.textContent = "Quiz Completed!";
+                optionsElement.innerHTML = "";
+                submitButton.style.display = "none";
+                resultElement.textContent = "Well done!";
+                scoreElement.textContent = "Your Score: " + score + " / " + questions.length;
+            }
+        });
+
+        displayQuestion(); // Application start aagumbothu first question display pannum
+    </script>
+
+</body>
+</html>

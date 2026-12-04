@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Increase Font Size</title>
+</head>
+<body>
+
+    <h2>Increase Paragraph Font Size</h2>
+
+    <p>This is the first paragraph.</p>
+    <p>This is the second paragraph.</p>
+    <p>This is the third paragraph.</p>
+
+    <button id="increaseButton">Increase Font Size</button>
+
+    <script>
+
+        const paragraphs = document.getElementsByTagName("p"); // Ella p tag elements-ah select pannuthu
+
+        const button = document.getElementById("increaseButton"); // Button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            for (let i = 0; i < paragraphs.length; i++) { // Ella paragraphs-aiyum one by one access pannuthu
+
+                paragraphs[i].style.fontSize = "25px"; // Ovvoru paragraph-oda font size-ah 25px-ah increase pannuthu
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

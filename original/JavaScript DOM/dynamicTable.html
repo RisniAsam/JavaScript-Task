@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Student Table</title>
+</head>
+<body>
+
+    <h2>Student Details Form</h2>
+
+    <form id="studentForm">
+
+        <input type="text" id="studentName" placeholder="Enter student name">
+
+        <input type="number" id="studentAge" placeholder="Enter age">
+
+        <input type="text" id="studentCourse" placeholder="Enter course">
+
+        <button type="submit">Add Student</button>
+
+    </form>
+
+    <h2>Student Details</h2>
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Age</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable">
+
+        </tbody>
+
+    </table>
+
+    <script>
+
+        const form = document.getElementById("studentForm"); // Form-ah select pannuthu
+
+        const nameInput = document.getElementById("studentName"); // Name input-ah select pannuthu
+
+        const ageInput = document.getElementById("studentAge"); // Age input-ah select pannuthu
+
+        const courseInput = document.getElementById("studentCourse"); // Course input-ah select pannuthu
+
+        const table = document.getElementById("studentTable"); // Table body-ah select pannuthu
+
+        form.addEventListener("submit", function(event) { // Form submit aagumbothu function execute aagum
+
+            event.preventDefault(); // Form submit aagumbothu page refresh aagurathai stop pannuthu
+
+            const studentName = nameInput.value.trim(); // Student name-ah edukkuthu
+
+            const studentAge = ageInput.value; // Student age-ah edukkuthu
+
+            const studentCourse = courseInput.value.trim(); // Student course-ah edukkuthu
+
+            if (studentName === "" || studentAge === "" || studentCourse === "") { // Ethavathu input empty-ah irukka-nu check pannuthu
+
+                alert("Please fill all fields"); // Empty field iruntha alert display pannuthu
+
+            } else {
+
+                const newRow = document.createElement("tr"); // Pudhu table row create pannuthu
+
+                const nameCell = document.createElement("td"); // Name cell create pannuthu
+
+                const ageCell = document.createElement("td"); // Age cell create pannuthu
+
+                const courseCell = document.createElement("td"); // Course cell create pannuthu
+
+                nameCell.textContent = studentName; // Name-ah name cell-kulla add pannuthu
+
+                ageCell.textContent = studentAge; // Age-ah age cell-kulla add pannuthu
+
+                courseCell.textContent = studentCourse; // Course-ah course cell-kulla add pannuthu
+
+                newRow.appendChild(nameCell); // Name cell-ah row-kulla add pannuthu
+
+                newRow.appendChild(ageCell); // Age cell-ah row-kulla add pannuthu
+
+                newRow.appendChild(courseCell); // Course cell-ah row-kulla add pannuthu
+
+                table.appendChild(newRow); // Pudhu row-ah table-kulla add pannuthu
+
+                form.reset(); // Form-la irukkura ella input values-ah clear pannuthu
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

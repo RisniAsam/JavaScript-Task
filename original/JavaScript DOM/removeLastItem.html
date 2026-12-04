@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Last Item</title>
+</head>
+
+<body>
+
+    <h2>My Shopping List</h2>
+
+    <ul id="myList">
+        <li>Apple</li>
+        <li>Mango</li>
+        <li>Orange</li>
+        <li>Banana</li>
+    </ul>
+
+    <button id="removeButton">Remove Last Item</button>
+
+    <script>
+        const list = document.getElementById("myList"); // UL list-ah select pannuthu
+
+        const button = document.getElementById("removeButton"); // Remove button-ah select pannuthu
+
+        button.addEventListener("click", function () { // Button click aagumbothu function execute aagum
+
+            if (list.lastElementChild) { // List-la last item irukka-nu check pannuthu
+
+                list.removeChild(list.lastElementChild); // Last item-ah remove pannuthu
+
+            } else {
+
+                alert("List is empty"); // List-la item illaina message display pannuthu
+
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

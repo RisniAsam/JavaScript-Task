@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let total = 0; // Ella students marks-oda total store panna
+        let passCount = 0; // Pass aana students count store panna
+
+        for (let i = 1; i <= 10; i++) { // 10 students-kum loop run aagum
+
+            let marks = Number(prompt("Enter Student " + i + " Marks:")); // Student marks input vaangi number-ah convert panrom
+
+            total += marks; // Ovvoru student marks-um total-kooda add panrom
+
+            if (marks >= 40) { // Marks 40 allathu adhukku mela irukka-nu check panrom
+
+                passCount++; // Pass aana students count 1 increase aagum
+
+            }
+
+        }
+
+        let average = total / 10; // Total marks-ah 10 students count-la divide panni average calculate panrom
+
+        console.log("Total Marks: " + total); // Total marks display panrom
+
+        console.log("Average Marks: " + average); // Average marks display panrom
+
+        console.log("Pass Count: " + passCount); // Pass aana students count display panrom
+
+    </script>
+</body>
+
+</html>

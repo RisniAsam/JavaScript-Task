@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Background Color</title>
+</head>
+<body>
+
+    <h2>Change Background Color</h2>
+
+    <div id="box" style="width: 200px; height: 100px; background-color: white; border: 1px solid black;">
+        This is a box
+    </div>
+
+    <br>
+
+    <button id="changeButton">Change Background</button>
+
+    <script>
+
+        const box = document.querySelector("#box"); // ID use panni div box-ah select pannuthu
+
+        const button = document.querySelector("#changeButton"); // ID use panni button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            box.style.backgroundColor = "red"; // Box-oda background color-ah red-ah change pannuthu
+
+        });
+
+    </script>
+
+</body>
+</html>

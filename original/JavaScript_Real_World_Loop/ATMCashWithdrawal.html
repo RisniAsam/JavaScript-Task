@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let balance = 50000;
+        let isRunning = true;
+
+        // Balance 0-vukku mela irukkum varaikkum loop run aagum
+        while (balance > 0 && isRunning === true) {
+
+            // User-kitta withdrawal amount kekkirom
+            let choice = prompt("Enter withdrawal amount or type Exit:");
+
+            // User Exit type pannina loop stop aagum
+            if (choice.toLowerCase() === "exit") {
+                isRunning = false;
+                break;
+            }
+
+            // User input-ah number-ah convert panrom
+            let amount = Number(choice);
+
+            // Invalid amount check panrom
+            if (isNaN(amount) || amount <= 0) {
+                console.log("Enter a valid amount");
+            }
+
+            // Withdrawal amount balance-ai vida adhigama irukka check panrom
+            else if (amount > balance) {
+                console.log("Insufficient Balance");
+            }
+
+            else {
+                // Withdrawal amount balance-la subtract aagum
+                balance = balance - amount;
+
+                // Updated balance display aagum
+                console.log("Withdrawal Successful!");
+                console.log("Remaining Balance: Rs." + balance);
+            }
+        }
+
+        // Loop mudinja piragu final message display aagum
+        console.log("ATM Session Ended");
+        console.log("Final Balance: Rs." + balance);
+    </script>
+</body>
+
+</html>

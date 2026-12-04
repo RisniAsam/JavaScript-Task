@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Div Background Color</title>
+</head>
+<body>
+
+    <div id="myBox" style="width: 200px; height: 150px; background-color: lightblue;">
+        My Div Box
+    </div>
+
+    <br>
+
+    <button id="myButton">Change Color</button>
+
+    <script>
+        const box = document.getElementById("myBox"); // Div box-ah select pannuthu
+
+        const button = document.getElementById("myButton"); // Button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            box.style.backgroundColor = "red"; // Div box-oda background color-ah red-ah maathuthu
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+</head>
+<body>
+
+    <h2>My To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter your task">
+
+    <button id="addButton">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        const input = document.getElementById("taskInput"); // Input box-ah select pannuthu
+
+        const button = document.getElementById("addButton"); // Add button-ah select pannuthu
+
+        const list = document.getElementById("taskList"); // Ul list-ah select pannuthu
+
+        button.addEventListener("click", function() { // Add button click aagumbothu function execute aagum
+
+            const taskText = input.value; // Input-la irukkura task-ah edukkuthu
+
+            if (taskText.trim() === "") { // Input empty-ah irukka-nu check pannuthu
+
+                alert("Please enter a task"); // Empty-ah iruntha alert message display pannuthu
+
+            } else {
+
+                const newItem = document.createElement("li"); // Pudhu li element create pannuthu
+
+                newItem.textContent = taskText; // Task text-ah li-kulla add pannuthu
+
+                const deleteButton = document.createElement("button"); // Pudhu delete button create pannuthu
+
+                deleteButton.textContent = "Delete"; // Delete button-la text add pannuthu
+
+                newItem.appendChild(deleteButton); // Delete button-ah li-kulla add pannuthu
+
+                list.appendChild(newItem); // Pudhu li-ah ul list-kulla add pannuthu
+
+                deleteButton.addEventListener("click", function() { // Delete button click aagumbothu function execute aagum
+
+                    newItem.remove(); // Andha task-ah list-la irunthu remove pannuthu
+
+                });
+
+                input.value = ""; // Task add pannathukku piragu input box-ah empty pannuthu
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

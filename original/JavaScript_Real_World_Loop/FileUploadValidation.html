@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let files = [
+            { name: "photo.jpg", size: 2 },
+            { name: "document.pdf", size: 4 },
+            { name: "video.mp4", size: 8 },
+            { name: "image.png", size: 5 },
+            { name: "movie.mp4", size: 10 }
+        ];
+
+        let maxSize = 5; // Maximum allowed file size 5MB-nu define panrom
+
+        for (let i = 0; i < files.length; i++) { // Files array-la irukkura ovvoru file-ah check panrom
+
+            let file = files[i]; // Current file details-ah access panrom
+
+            if (file.size > maxSize) { // File size 5MB-kku mela irukka-nu check panrom
+
+                console.log(file.name + " - Rejected (File too large)"); // 5MB-kku mela irundha reject panrom
+
+            } else {
+
+                console.log(file.name + " - Accepted"); // 5MB allathu adhukku kammi-na accept panrom
+
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Search</title>
+</head>
+<body>
+
+    <h2>Student Name Search</h2>
+
+    <input type="text" id="searchInput" placeholder="Search student name">
+
+    <ul id="nameList">
+        <li>Ahmed</li>
+        <li>Risni</li>
+        <li>Mohamed</li>
+        <li>Ahamed</li>
+        <li>Fathima</li>
+        <li>Ibrahim</li>
+    </ul>
+
+    <script>
+
+        const searchInput = document.getElementById("searchInput"); // Search input-ah select pannuthu
+
+        const nameList = document.querySelectorAll("#nameList li"); // Ella list items-ah select pannuthu
+
+        searchInput.addEventListener("input", function() { // User type pannumbothu function execute aagum
+
+            const searchText = searchInput.value.toLowerCase(); // Search text-ah lowercase-ah convert pannuthu
+
+            nameList.forEach(function(item) { // Ovvoru name-ah one by one access pannuthu
+
+                const name = item.textContent.toLowerCase(); // Current name-ah lowercase-ah convert pannuthu
+
+                if (name.includes(searchText)) { // Name-la search text irukka-nu check pannuthu
+
+                    item.style.display = "list-item"; // Match aana name-ah display pannuthu
+
+                } else {
+
+                    item.style.display = "none"; // Match aagatha name-ah hide pannuthu
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

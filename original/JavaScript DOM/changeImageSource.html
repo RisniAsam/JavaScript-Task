@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Image Source</title>
+</head>
+<body>
+
+    <img id="myImage" src="asset/image/city.jpg" alt="First Image" width="300">
+
+    <br><br>
+
+    <button id="myButton">Change Image</button>
+
+    <script>
+        const image = document.getElementById("myImage"); // HTML image-ah select pannuthu
+
+        const button = document.getElementById("myButton"); // Button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            image.src = "asset/image/myphoto.png"; // Image source-ah change pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

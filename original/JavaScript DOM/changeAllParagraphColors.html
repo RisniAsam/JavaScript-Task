@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change All Paragraph Colors</title>
+</head>
+<body>
+
+    <h2>Change Paragraph Colors</h2>
+
+    <p>Apple</p>
+    <p>Mango</p>
+    <p>Orange</p>
+    <p>Banana</p>
+
+    <button id="changeButton">Change Color</button>
+
+    <script>
+        const button = document.getElementById("changeButton"); // Button-ah select pannuthu
+
+        const paragraphs = document.querySelectorAll("p"); // Ella paragraph elements-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            paragraphs.forEach(function(paragraph) { // Ovvoru paragraph-ah one by one access pannuthu
+
+                paragraph.style.color = "red"; // Ovvoru paragraph-oda text color-ah red-ah change pannuthu
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

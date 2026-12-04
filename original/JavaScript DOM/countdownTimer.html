@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+</head>
+<body>
+
+    <h2>Countdown Timer</h2>
+
+    <h1 id="timer">10</h1>
+
+    <button id="startButton">Start</button>
+    <button id="resetButton">Reset</button>
+
+    <script>
+
+        let timeLeft = 10; // Starting time 10 seconds-ah set pannuthu
+
+        let timer; // setInterval ID-ah store panna variable
+
+        const timerDisplay = document.getElementById("timer"); // Timer display element-ah select pannuthu
+
+        const startButton = document.getElementById("startButton"); // Start button-ah select pannuthu
+
+        const resetButton = document.getElementById("resetButton"); // Reset button-ah select pannuthu
+
+        startButton.addEventListener("click", function() { // Start button click aagumbothu execute aagum
+
+            if (timer) { // Timer already running-ah irukka nu check pannuthu
+                return; // Running-ah iruntha intha function-ah stop pannuthu
+            }
+
+            timer = setInterval(function() { // Ovvoru second-um countdown function execute aagum
+
+                if (timeLeft > 0) { // Time zero-va vida perusa irukka nu check pannuthu
+
+                    timeLeft--; // Remaining time-ah 1 second decrease pannuthu
+
+                    timerDisplay.textContent = timeLeft; // Updated time-ah webpage-la display pannuthu
+
+                } else {
+
+                    clearInterval(timer); // Countdown interval-ah stop pannuthu
+
+                    timer = null; // Timer variable-ah clear pannuthu
+
+                    timerDisplay.textContent = "Time's Up!"; // Time mudinjathum message display pannuthu
+
+                }
+
+            }, 1000);
+
+        });
+
+        resetButton.addEventListener("click", function() { // Reset button click aagumbothu execute aagum
+
+            clearInterval(timer); // Running timer-ah stop pannuthu
+
+            timer = null; // Timer variable-ah clear pannuthu
+
+            timeLeft = 10; // Time-ah again 10 seconds-ah set pannuthu
+
+            timerDisplay.textContent = timeLeft; // 10-ah webpage-la display pannuthu
+
+        });
+
+    </script>
+
+</body>
+</html>

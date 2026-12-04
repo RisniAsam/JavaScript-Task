@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Paragraph</title>
+</head>
+<body>
+
+    <p id="myParagraph">Welcome to JavaScript DOM Practice!</p>
+
+    <button id="myButton">Hide Paragraph</button>
+
+    <script>
+        const paragraph = document.getElementById("myParagraph"); // Paragraph-ah select pannuthu
+
+        const button = document.getElementById("myButton"); // Button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click aagumbothu function execute aagum
+
+            if (paragraph.style.display === "none") { // Paragraph hidden-ah irukka nu check pannuthu
+
+                paragraph.style.display = "block"; // Paragraph-ah visible aakkuthu
+
+                button.textContent = "Hide Paragraph"; // Button text-ah Hide Paragraph nu maathuthu
+
+            } else {
+
+                paragraph.style.display = "none"; // Paragraph-ah hide pannuthu
+
+                button.textContent = "Show Paragraph"; // Button text-ah Show Paragraph nu maathuthu
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

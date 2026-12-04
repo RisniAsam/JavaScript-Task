@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change Heading Text</title>
+</head>
+<body>
+
+    <h1 id="heading">Welcome to JavaScript!</h1>
+
+    <button id="myButton">Click Me</button>
+
+    <script>
+        const heading = document.getElementById("heading"); // Heading-ah select pannuthu
+
+        const button = document.getElementById("myButton"); // Button-ah select pannuthu
+
+        button.addEventListener("click", function() { // Button click-ah listen pannuthu
+
+            heading.textContent = "Hello JavaScript DOM!"; // Heading text-ah change pannuthu
+
+        });
+    </script>
+
+</body>
+</html>

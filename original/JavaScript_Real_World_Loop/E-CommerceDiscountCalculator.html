@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let products = [100000, 2000, 3000]; // Products-oda prices store panrom
+
+        let subtotal = 0; // Total product price store panna
+
+        for (let i = 0; i < products.length; i++) { // Ovvoru product price-ah access panrom
+            subtotal += products[i]; // Current product price-ah subtotal-kooda add panrom
+        }
+
+        let discountPercentage = 10; // 10% discount set panrom
+
+        let discount = subtotal * discountPercentage / 100; // Discount amount calculate panrom
+
+        let grandTotal = subtotal - discount; // Discount subtract panni final amount calculate panrom
+
+        console.log("Subtotal: Rs." + subtotal); // Subtotal display panrom
+        console.log("Discount: Rs." + discount); // Discount amount display panrom
+        console.log("Grand Total: Rs." + grandTotal); // Customer pay panna vendiya amount display panrom
+
+    </script>
+</body>
+
+</html>

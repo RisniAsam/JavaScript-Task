@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let totalSeats = 50; // Multiplex-la total 50 seats irukku
+
+        let bookedSeats = [2, 5, 10, 15, 20, 25, 30, 35, 40, 45]; // Booked seat numbers store panrom
+
+        for (let i = 1; i <= totalSeats; i++) { // Seat 1-la start panni 50 varaikkum loop run aagum
+
+            if (bookedSeats.includes(i)) { // Current seat number bookedSeats array-la irukka-nu check panrom
+
+                console.log("Seat " + i + " - Booked"); // Seat booked-na Booked display aagum
+
+            } else {
+
+                console.log("Seat " + i + " - Available"); // Booked illa-na Available display aagum
+
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>

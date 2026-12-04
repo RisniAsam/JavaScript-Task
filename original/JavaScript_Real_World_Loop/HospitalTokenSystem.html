@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        for (let i = 1; i <= 100; i++) { // Patient 1-la start panni 100 varaikkum loop run aagum
+
+            let number = String(i); // Patient number-ah String-ah convert panrom
+
+            let tokenNumber = number.padStart(3, "0"); // 3 digits varaikkum starting-la 0 add panrom
+
+            let token = "TOKEN" + tokenNumber; // TOKEN prefix-oda token number generate panrom
+
+            console.log("Patient " + i + " - " + token); // Patient number-um token-um display panrom
+
+        }
+
+    </script>
+
+</body>
+
+</html>
